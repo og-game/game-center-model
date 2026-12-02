@@ -20,10 +20,11 @@ type GameDiversionConfig struct {
 }
 
 type GameDiversionStrategy struct {
-	GameID       int64   `json:"game_id" gorm:"game_id"`                         // 目标游戏ID
-	Weight       int64   `json:"weight" gorm:"weight"`                           // 权重
-	MerchantIDs  []int64 `json:"merchant_ids,omitempty" gorm:"merchant_ids"`     // 商户ID列表（根据游戏分流）
-	SourceGameID int64   `json:"source_game_id,omitempty" gorm:"source_game_id"` // 来源游戏ID（根据厂商分流）
+	GameID       int64 `json:"game_id,omitempty" gorm:"game_id"`               // 目标游戏ID
+	Weight       int64 `json:"weight" gorm:"weight"`                           // 权重
+	MerchantID   int64 `json:"merchant_id,omitempty" gorm:"merchant_id"`       // 商户ID （根据游戏分流）
+	SourceGameID int64 `json:"source_game_id,omitempty" gorm:"source_game_id"` // 来源游戏ID（根据厂商分流）
+	TargetGameID int64 `json:"target_game_id,omitempty" gorm:"target_game_id"` // 目标游戏ID（根据厂商分流）
 }
 
 // TableName 表名称
